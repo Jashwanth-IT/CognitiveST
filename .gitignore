@@ -1,0 +1,50 @@
+# ─── Environment ────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ─── Node.js ────────────────────────────────
+node_modules/
+dist/
+build/
+*.log
+npm-debug.log*
+
+# ─── Python ─────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+htmlcov/
+.coverage
+*.h5
+
+# Keep small saved model weights tracked in git
+*.pkl
+!ai-service/saved_models/*.pkl
+!ai-service/models/*.pkl
+
+# ─── Large AI Models / Binaries ─────────────
+ai-service/models/*.bin
+ai-service/models/*.gguf
+ai-service/models/*.pt
+ai-service/models/*.pth
+
+# ─── Uploads & Generated Reports ────────────
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/reports/*
+!backend/reports/.gitkeep
+
+# ─── Docker ─────────────────────────────────
+mongo-data/
+
+# ─── IDE ────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
