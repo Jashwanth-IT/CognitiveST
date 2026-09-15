@@ -5,11 +5,11 @@ import {
 } from 'lucide-react';
 
 const navItems = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/patients', label: 'Patients', icon: Users },
-  { to: '/screening', label: 'Screening', icon: Mic },
-  { to: '/alerts', label: 'Alerts', icon: Bell },
-  { to: '/ai', label: 'AI Analysis', icon: Brain },
+  { to: '/',        label: 'Dashboard',   icon: LayoutDashboard, end: true },
+  { to: '/patients',label: 'Patients',    icon: Users },
+  { to: '/screening',label: 'Screening',  icon: Mic },
+  { to: '/alerts',  label: 'Alerts',      icon: Bell },
+  { to: '/reports', label: 'XAI Reports', icon: Brain },
 ];
 
 export default function Layout() {

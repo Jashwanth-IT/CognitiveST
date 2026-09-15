@@ -11,9 +11,16 @@ from app.routers import analysis, prediction, summary, quality
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    logger.info("🤖 CDSS AI Service starting up…")
+    logger.info("CDSS AI Service starting up...")
+    # Pre-warm ML model registry so artifacts are loaded before the first request.
+    try:
+        from app.services.fusion_service import get_registry
+        get_registry()
+        logger.info("ML model registry pre-warmed successfully.")
+    except Exception as exc:
+        logger.warning("ML model registry pre-warm failed (will retry on first request): {}", exc)
     yield
-    logger.info("🤖 CDSS AI Service shutting down…")
+    logger.info("CDSS AI Service shutting down...")
 
 
 app = FastAPI(

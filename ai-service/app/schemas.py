@@ -112,3 +112,52 @@ class PatientSummary(BaseModel):
     summary: str
     key_concerns: List[str]
     recommended_actions: List[str]
+
+
+# ── Module 3: Cognitive Screening Fusion Schemas ───────────────────────────
+
+class QuestionnaireData(BaseModel):
+    orientation_score: int  = Field(..., ge=0, le=5,  description="MMSE orientation sub-scale (0-5)")
+    registration_score: int = Field(..., ge=0, le=3,  description="MMSE registration sub-scale (0-3)")
+    attention_score: int    = Field(..., ge=0, le=5,  description="Serial-7s / attention sub-scale (0-5)")
+    recall_score: int       = Field(..., ge=0, le=3,  description="MMSE delayed recall (0-3)")
+    language_score: int     = Field(..., ge=0, le=9,  description="MMSE language + visuospatial (0-9)")
+    age: int                = Field(..., ge=18, le=120, description="Patient age in years")
+
+
+class QualityScores(BaseModel):
+    speech_quality: float       = Field(default=0.0, ge=0.0, le=1.0, description="Audio quality score from Stage 1 gate")
+    questionnaire_quality: float = Field(default=1.0, ge=0.0, le=1.0, description="Questionnaire completeness score")
+
+
+class FusionRequest(BaseModel):
+    session_id: str                          = Field(..., description="Unique session identifier")
+    questionnaire_data: QuestionnaireData
+    audio_file_path: Optional[str]           = Field(default=None, description="Absolute path to audio file on server")
+    quality_scores: QualityScores            = Field(default_factory=QualityScores)
+
+
+class ShapExplanation(BaseModel):
+    feature: str
+    impact: float  = Field(..., description="SHAP value — positive increases risk, negative decreases it")
+    clinical_interpretation: str
+
+
+class ModalityBreakdown(BaseModel):
+    speech_risk: float          = Field(..., ge=0.0, le=1.0)
+    questionnaire_risk: float   = Field(..., ge=0.0, le=1.0)
+
+
+class WeightsApplied(BaseModel):
+    speech_weight: float        = Field(..., ge=0.0, le=1.0)
+    questionnaire_weight: float = Field(..., ge=0.0, le=1.0)
+
+
+class FusionResponse(BaseModel):
+    session_id: str
+    risk_class: str             = Field(..., description="Final risk label: Normal | MCI Suspect | High Risk")
+    fused_risk_score: float     = Field(..., ge=0.0, le=1.0, description="Quality-weighted fused risk score")
+    confidence: float           = Field(..., ge=0.0, le=1.0, description="Blended model confidence")
+    modality_breakdown: ModalityBreakdown
+    weights_applied: WeightsApplied
+    shap_explanations: List[ShapExplanation]

@@ -6,6 +6,7 @@ import DashboardPage from './pages/DashboardPage';
 import PatientsPage from './pages/PatientsPage';
 import AlertsPage from './pages/AlertsPage';
 import AIAnalysisPage from './pages/AIAnalysisPage';
+import CognitiveReportPage from './pages/CognitiveReportPage';
 import Screening from './pages/Screening';
 
 const ProtectedRoute = ({ children }) => {
@@ -17,6 +18,8 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
+
+      {/* Standalone full-screen routes (no Layout sidebar) */}
       <Route
         path="/screening"
         element={
@@ -25,6 +28,8 @@ export default function App() {
           </ProtectedRoute>
         }
       />
+
+      {/* Layout-wrapped routes */}
       <Route
         path="/"
         element={
@@ -37,8 +42,15 @@ export default function App() {
         <Route path="dashboard" element={<Navigate to="/" replace />} />
         <Route path="patients" element={<PatientsPage />} />
         <Route path="alerts" element={<AlertsPage />} />
+
+        {/* Legacy AI Analysis (Sepsis/Drug) — kept so old links don't break */}
         <Route path="ai" element={<AIAnalysisPage />} />
+
+        {/* Cognitive XAI Report — primary destination from Screening */}
+        <Route path="reports" element={<CognitiveReportPage />} />
+        <Route path="ai-analysis" element={<CognitiveReportPage />} />
       </Route>
+
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
